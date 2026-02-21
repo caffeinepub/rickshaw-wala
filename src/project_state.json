@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Restaurant catalog application with menu display functionality",
+  "architectural_notes": [
+    "Restaurant catalog with menu display system"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-an-admin-interface-page-for-adding-new-restaurants-with-fields-for-name-cuisine-type-description-image-url-and-operating-hours",
+      "title": "Create an admin interface page for adding new restaurants with fields for name, cuisine type, description, image URL, and operating hours",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-interface-for-adding-menu-items-to-restaurants-with-fields-for-name-description-price-fare-category-and-availability-status",
+      "title": "Create an admin interface for adding menu items to restaurants with fields for name, description, price (fare), category, and availability status",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-role-based-access-control-to-restrict-restaurant-and-menu-management-features-to-admin-users-only",
+      "title": "Add role-based access control to restrict restaurant and menu management features to admin users only",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-navigation-links-in-the-header-to-access-restaurant-and-menu-management-pages-for-authenticated-admin-users",
+      "title": "Add navigation links in the header to access restaurant and menu management pages for authenticated admin users",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add ability to add more restaurants with food menus, fares, and catalogs",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Food Catalog",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

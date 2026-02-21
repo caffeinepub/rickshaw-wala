@@ -1,0 +1,93 @@
+{
+  "kind": "build_request",
+  "title": "Add restaurant and menu management interface",
+  "projectName": "Food Catalog",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create an admin interface page for adding new restaurants with fields for name, cuisine type, description, image URL, and operating hours",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "How to add more Restaurants"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all restaurant fields: name, cuisine, description, image, hours",
+        "Form validates required fields before submission",
+        "Success/error messages display after submission",
+        "Newly added restaurants appear in the restaurant list"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create an admin interface for adding menu items to restaurants with fields for name, description, price (fare), category, and availability status",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Foods an Meals MENUS with fares and Catalogues"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes dropdown to select restaurant",
+        "Form includes fields for item name, description, price, category, and availability",
+        "Price input accepts decimal values for Indian Rupees",
+        "Category dropdown includes appetizers, mains, desserts, beverages",
+        "Newly added items appear in the restaurant's menu page"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add role-based access control to restrict restaurant and menu management features to admin users only",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin management pages are only accessible to users with admin role",
+        "Non-admin users see appropriate error message if attempting to access admin pages",
+        "Backend validates admin role before accepting create/update operations"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add navigation links in the header to access restaurant and menu management pages for authenticated admin users",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin links appear in header navigation for admin users",
+        "Links route to restaurant management and menu management pages",
+        "Links are hidden for non-admin users"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use existing backend CRUD operations from main.mo (createRestaurant, updateRestaurant, createMenuItem, updateMenuItem)",
+    "Use existing Restaurant and MenuItem type definitions from backend",
+    "Maintain existing MixinAuthorization role-based access control pattern",
+    "Price display must use Indian Rupees (₹) formatting consistent with MenuItemCard component"
+  ],
+  "nonGoals": [
+    "Bulk import functionality for restaurants or menu items",
+    "Image upload capability (use image URLs only)",
+    "Order processing or cart functionality",
+    "Customer-facing restaurant creation"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add restaurant and menu management interface",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create an admin interface page for adding new restaurants with fields for name, cuisine type, description, image URL, and operating hours",
+      "acceptanceCriteria": [
+        "Form includes all restaurant fields: name, cuisine, description, image, hours",
+        "Form validates required fields before submission",
+        "Success/error messages display after submission",
+        "Newly added restaurants appear in the restaurant list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AddRestaurantPage.tsx",
+          "operation": "create",
+          "description": "Create admin page for adding restaurants with form fields for name, cuisine type, description, image URL, opening time, and closing time. Use the authorization component to verify admin access before rendering the form. Include form validation for required fields and time format validation. Call the useAddRestaurant mutation hook on submit and display success/error toast notifications. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add useAddRestaurant mutation hook that calls actor.addRestaurant with form data (name, description, cuisineType, operatingHours with openingTime and closingTime). Invalidate 'restaurants' query key on success and display toast notification."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register route for /admin/add-restaurant that renders AddRestaurantPage component. Ensure route is placed after existing routes in the router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create an admin interface for adding menu items to restaurants with fields for name, description, price (fare), category, and availability status",
+      "acceptanceCriteria": [
+        "Form includes dropdown to select restaurant",
+        "Form includes fields for item name, description, price, category, and availability",
+        "Price input accepts decimal values for Indian Rupees",
+        "Category dropdown includes appetizers, mains, desserts, beverages",
+        "Newly added items appear in the restaurant's menu page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AddMenuItemPage.tsx",
+          "operation": "create",
+          "description": "Create admin page for adding menu items with restaurant selection dropdown using useRestaurants hook, form fields for name, description, price (in paise as bigint), category dropdown (appetizer, main, dessert, beverage matching Category enum), and availability checkbox. Use the authorization component to verify admin access before rendering the form. Include price conversion logic to convert rupees input to paise for backend. Call useAddMenuItem mutation hook on submit and display success/error toast notifications. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add useAddMenuItem mutation hook that calls actor.addMenuItem with restaurantId, name, description, price (as bigint in paise), category (as Category enum), and isAvailable. Invalidate menu queries on success and display toast notification."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register route for /admin/add-menu-item that renders AddMenuItemPage component. Place route alongside the add restaurant route in the router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add role-based access control to restrict restaurant and menu management features to admin users only",
+      "acceptanceCriteria": [
+        "Admin management pages are only accessible to users with admin role",
+        "Non-admin users see appropriate error message if attempting to access admin pages",
+        "Backend validates admin role before accepting create/update operations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create AdminGuard component that checks user authentication and admin role using useInternetIdentity and useIsCallerAdmin hooks. Use the authorization component to enforce admin-only access. Display loading state while checking authentication, show access denied message for non-admin users, and render children for admin users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add useIsCallerAdmin query hook that calls actor.isCallerAdmin() and returns boolean admin status. Enable query only when actor is available and user is authenticated."
+        },
+        {
+          "path": "frontend/src/pages/AddRestaurantPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire page content with AdminGuard component to enforce admin-only access control before rendering the restaurant form."
+        },
+        {
+          "path": "frontend/src/pages/AddMenuItemPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire page content with AdminGuard component to enforce admin-only access control before rendering the menu item form."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add navigation links in the header to access restaurant and menu management pages for authenticated admin users",
+      "acceptanceCriteria": [
+        "Admin links appear in header navigation for admin users",
+        "Links route to restaurant management and menu management pages",
+        "Links are hidden for non-admin users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add admin navigation links to both desktop and mobile navigation menus. Use useIsCallerAdmin hook to conditionally render 'Add Restaurant' and 'Add Menu Item' links that navigate to /admin/add-restaurant and /admin/add-menu-item respectively. Place admin links after the existing 'Restaurants' link and style consistently with existing navigation items. Use the authorization component to control visibility based on admin role. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

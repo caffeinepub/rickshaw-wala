@@ -1,0 +1,88 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-an-admin-interface-page-for-adding-new-restaurants-with-fields-for-name-cuisine-type-description-image-url-and-operating-hours",
+      "featureTitle": "Create an admin interface page for adding new restaurants with fields for name, cuisine type, description, image URL, and operating hours",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AddRestaurantPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-admin-interface-for-adding-menu-items-to-restaurants-with-fields-for-name-description-price-fare-category-and-availability-status",
+      "featureTitle": "Create an admin interface for adding menu items to restaurants with fields for name, description, price (fare), category, and availability status",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AddMenuItemPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-role-based-access-control-to-restrict-restaurant-and-menu-management-features-to-admin-users-only",
+      "featureTitle": "Add role-based access control to restrict restaurant and menu management features to admin users only",
+      "files": [
+        "frontend/src/components/AdminGuard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AddMenuItemPage.tsx",
+        "frontend/src/pages/AddRestaurantPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-navigation-links-in-the-header-to-access-restaurant-and-menu-management-pages-for-authenticated-admin-users",
+      "featureTitle": "Add navigation links in the header to access restaurant and menu management pages for authenticated admin users",
+      "files": [
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

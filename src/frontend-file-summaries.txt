@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup including routes for home, restaurant list, restaurant menu, and new admin routes for adding restaurants and menu items with authentication flow and registration modal.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero section showcasing food delivery platform, feature cards highlighting platform benefits, and CTA sections with food-themed design.",
+  "frontend/src/pages/PassengerDashboard.tsx": "Passenger dashboard with location input for pickup/destination, fare calculation display, and user profile information, fully translated to Hindi.",
+  "frontend/src/pages/RiderDashboard.tsx": "Rider dashboard displaying earnings stats, ride metrics, passenger pickup requests, and profile information in Hindi with green theme.",
+  "frontend/src/components/Layout.tsx": "Application layout wrapper with responsive header navigation featuring restaurant link, conditional admin navigation links for adding restaurants and menu items (visible only to admin users), mobile menu, and footer with food delivery platform branding.",
+  "frontend/src/components/LoginButton.tsx": "Internet Identity login/logout button component with Hindi text for all states (login, logout, loading).",
+  "frontend/src/components/AuthGuard.tsx": "Authentication guard component that protects routes and displays Hindi login prompt for unauthenticated users.",
+  "frontend/src/components/RegistrationModal.tsx": "Modal dialog for user profile setup prompting for name on first login with form validation and loading states.",
+  "frontend/src/components/LocationInput.tsx": "Location input component with latitude/longitude fields and Hindi labels for coordinate entry.",
+  "frontend/src/components/PassengerLocationView.tsx": "Component displaying passenger pickup requests for riders with Hindi text for empty states and example data.",
+  "frontend/src/components/FareDisplay.tsx": "Fare calculation and display component showing distance, time, and breakdown of ride costs with Hindi labels and units.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including user profile management, restaurant listing, menu item retrieval, admin role checking, and mutations for adding restaurants and menu items with proper cache management and toast notifications.",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring food-themed palette (orange-red primary, warm amber secondary) optimized for appetite appeal in both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with food-themed color extensions, custom shadows for food context, and typography settings for clear menu display.",
+  "frontend/index.html": "HTML entry point with English language attribute, food delivery platform meta description, and updated page title.",
+  "frontend/src/pages/RestaurantListPage.tsx": "Restaurant listing page displaying all restaurants in a responsive grid layout with cards showing name, cuisine, description, operating hours, and navigation to individual menus.",
+  "frontend/src/pages/RestaurantMenuPage.tsx": "Restaurant menu page displaying restaurant details and menu items organized by category (appetizers, mains, desserts, beverages) with availability indicators and back navigation.",
+  "frontend/src/components/MenuItemCard.tsx": "Reusable menu item card component displaying dish name, description, price, and availability status with visual styling for unavailable items.",
+  "frontend/src/components/AdminGuard.tsx": "Authentication and authorization guard component that checks user login status and admin role, displaying appropriate loading states, login prompts, or access denied messages for non-admin users.",
+  "frontend/src/pages/AddRestaurantPage.tsx": "Admin page for adding new restaurants with form fields for name, cuisine type, description, opening time, and closing time, including validation and integration with backend mutation hooks.",
+  "frontend/src/pages/AddMenuItemPage.tsx": "Admin page for adding menu items to restaurants with restaurant selection dropdown, form fields for name, description, price (in rupees), category selection, and availability checkbox with proper validation and price conversion to paise."
+}
